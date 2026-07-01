@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta de Soporte Continuo — Rovensa Next</title>
+<meta name="description" content="Propuesta comercial de soporte continuo de comunicación visual y diseño para Rovensa Next, por CAVA Estudio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,0 65,35 100,50 65,65 50,100 35,65 0,50 35,35' fill='%2391db00'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#006414;
+    --green-2:#053f10;
+    --lime:#91db00;
+    --lime-soft:#eef8dc;
+    --bg:#fbfbf8;
+    --panel:#ffffff;
+    --ink:#122012;
+    --ink-soft:#5b665a;
+    --line:#e4e8dd;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{margin:0;padding:0;background:var(--bg);}
+  body{
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;color:var(--green-2);margin:0;letter-spacing:-0.02em;}
+  p{margin:0;}
+  ul{list-style:none;margin:0;padding:0;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 40px;}
+  mark{background:linear-gradient(180deg,transparent 60%,var(--lime) 60%);color:var(--green-2);font-weight:600;padding:0 1px;}
+
+  @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  @keyframes spinrev{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+  @keyframes kenburns{0%{transform:scale(1.08) translateY(0)}100%{transform:scale(1.18) translateY(-2%)}}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(145,219,0,0)}50%{box-shadow:0 0 0 7px rgba(145,219,0,0.14)}}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}}
+
+  .mk{clip-path:polygon(50% 0%,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0% 50%,35% 35%);}
+
+  /* progress + header */
+  .progress-track{position:fixed;top:0;left:0;width:100%;height:3px;background:rgba(5,63,16,0.1);z-index:200;}
+  .progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--lime));}
+
+  .site-header{position:fixed;top:0;left:0;width:100%;z-index:150;padding:20px 0;border-bottom:1px solid transparent;
+    transition:padding .35s cubic-bezier(.16,1,.3,1),background .35s ease,box-shadow .35s ease,border-color .35s ease;}
+  .site-header.is-scrolled{padding:13px 0;background:rgba(251,251,248,0.92);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(5,63,16,0.07);border-bottom-color:var(--line);}
+  .site-header__inner{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .logo{display:flex;align-items:baseline;gap:2px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;letter-spacing:-0.02em;color:#fff;transition:color .35s ease;}
+  .logo__accent{color:var(--lime);transition:color .35s ease;}
+  .site-header.is-scrolled .logo{color:var(--green-2);}
+  .site-header.is-scrolled .logo__accent{color:var(--green);}
+  .logo__dot{width:6px;height:6px;border-radius:50%;background:var(--lime);margin-left:3px;display:inline-block;}
+  .header-meta{text-align:right;font-size:12px;color:rgba(255,255,255,0.72);transition:color .35s ease;}
+  .site-header.is-scrolled .header-meta{color:var(--ink-soft);}
+  .header-meta strong{color:#fff;font-weight:600;transition:color .35s ease;}
+  .site-header.is-scrolled .header-meta strong{color:var(--green-2);}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden;padding:0 0 68px;}
+  .hero__bg{position:absolute;inset:-8%;background-image:url('assets/banner-suelo.jpg');background-size:cover;background-position:center 40%;animation:kenburns 22s ease-in-out infinite alternate;will-change:transform;}
+  .hero__overlay-1{position:absolute;inset:0;background:linear-gradient(100deg,rgba(5,63,16,0.90) 0%,rgba(5,63,16,0.70) 34%,rgba(5,63,16,0.30) 62%,rgba(5,63,16,0.15) 100%);}
+  .hero__overlay-2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,63,16,0.45) 0%,transparent 26%,transparent 55%,rgba(5,63,16,0.35) 100%);}
+  .hero__marks{position:absolute;inset:0;pointer-events:none;z-index:1;}
+  .hero__mark{position:absolute;background:var(--lime);}
+  .hero__mark--1{top:14%;right:6%;width:230px;height:230px;opacity:0.16;animation:spin 60s linear infinite;}
+  .hero__mark--2{bottom:22%;right:26%;width:110px;height:110px;opacity:0.22;animation:spinrev 40s linear infinite;}
+  .hero__mark--3{top:34%;right:34%;width:56px;height:56px;background:#fff;opacity:0.14;animation:spin 26s linear infinite;}
+  .hero__inner{position:relative;z-index:2;width:100%;}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#c6ee7a;margin-bottom:24px;padding:8px 14px;border:1px solid rgba(198,238,122,0.35);border-radius:100px;background:rgba(5,63,16,0.25);backdrop-filter:blur(4px);}
+  .eyebrow__dot{width:9px;height:9px;background:var(--lime);animation:spin 8s linear infinite;display:inline-block;}
+  .hero__title{font-weight:700;letter-spacing:-0.03em;color:#fff;font-size:clamp(38px,5.4vw,68px);line-height:1.03;max-width:900px;text-wrap:balance;opacity:0;}
+  .hero__title .word{display:inline-block;white-space:nowrap;}
+  .hero__title .letter{display:inline-block;will-change:transform,opacity;}
+  .hero__lead{margin:26px 0 0;font-size:clamp(16px,1.5vw,19px);color:rgba(255,255,255,0.82);max-width:600px;}
+  .hero__lead mark{background:transparent;color:#c6ee7a;}
+  .hero__stats{display:flex;flex-wrap:wrap;gap:0;margin-top:48px;border-top:1px solid rgba(255,255,255,0.18);padding-top:28px;}
+  .stat{padding-right:40px;margin-right:40px;border-right:1px solid rgba(255,255,255,0.18);}
+  .stat:last-child{border-right:none;margin-right:0;padding-right:0;}
+  .stat__value{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:#fff;line-height:1;}
+  .stat__label{font-size:12.5px;color:rgba(255,255,255,0.7);margin-top:8px;}
+  .scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;animation:bob 2.4s ease-in-out infinite;}
+  .scroll-cue__label{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.6);}
+  .scroll-cue__line{width:1px;height:34px;background:linear-gradient(180deg,rgba(255,255,255,0.7),transparent);}
+
+  /* sections */
+  section{position:relative;}
+  .section-head{max-width:680px;margin-bottom:40px;}
+  .section-tag{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;}
+  .section-head h2{font-weight:700;letter-spacing:-0.025em;color:var(--green-2);font-size:clamp(26px,3.2vw,38px);line-height:1.08;}
+  .section-head p{margin-top:16px;color:var(--ink-soft);font-size:15.5px;}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);will-change:opacity,transform;}
+  .reveal.is-visible{opacity:1;transform:none;}
+
+  /* planes */
+  .planes-section{padding:104px 0 90px;}
+  .plans-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+  .plan-card{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:34px 32px;display:flex;flex-direction:column;cursor:pointer;
+    transition:border-color .3s ease,transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease;}
+  .plan-card[data-selected="true"]{border-color:var(--green);box-shadow:0 20px 50px rgba(0,100,20,0.10);}
+  .plan-card:not([data-selected="true"]):hover{transform:translateY(-5px);}
+  .plan-card__badge{position:absolute;top:-13px;right:32px;background:var(--green);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:0.05em;padding:6px 13px;border-radius:100px;text-transform:uppercase;animation:glow 2.6s ease-in-out infinite;}
+  .plan-card__radio{position:absolute;top:28px;right:28px;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;transition:border-color .3s ease;}
+  .plan-card[data-selected="true"] .plan-card__radio{border-color:var(--green);}
+  .plan-card__radio-dot{width:11px;height:11px;border-radius:50%;background:var(--green);transform:scale(0);transition:transform .2s ease;}
+  .plan-card[data-selected="true"] .plan-card__radio-dot{transform:scale(1);}
+  .plan-card__name{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-soft);margin-bottom:14px;}
+  .plan-card[data-selected="true"] .plan-card__name{color:var(--green);}
+  .plan-card__price{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;color:var(--green-2);line-height:1;}
+  .plan-card__price span{font-size:14px;font-weight:500;color:var(--ink-soft);font-family:'Inter',sans-serif;}
+  .plan-card__desc{font-size:13.5px;color:var(--ink-soft);margin:14px 0 24px;}
+  .plan-card__list{display:flex;flex-direction:column;gap:12px;flex:1;}
+  .plan-card__list li{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--ink);}
+  .plan-card__list li::before{content:"";flex:none;width:7px;height:7px;margin-top:6px;background:var(--lime);clip-path:polygon(50% 0%,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0% 50%,35% 35%);}
+  .plan-card__note{margin:22px 0 0;font-size:12px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:16px;}
+
+  .calc-box{margin-top:26px;background:var(--green-2);border-radius:20px;padding:32px 36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:22px;color:#fff;position:relative;overflow:hidden;}
+  .calc-box__mark{position:absolute;top:-70px;right:-40px;width:220px;height:220px;background:var(--lime);opacity:0.07;animation:spin 50s linear infinite;}
+  .calc-label{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:8px;position:relative;z-index:1;}
+  .calc-total{font-family:'Space Grotesk',sans-serif;font-size:38px;font-weight:700;line-height:1;position:relative;z-index:1;}
+  .calc-total span{font-size:15px;font-weight:500;color:rgba(255,255,255,0.65);font-family:'Inter',sans-serif;}
+  .calc-note{font-size:12.5px;color:rgba(255,255,255,0.7);max-width:300px;text-align:right;position:relative;z-index:1;}
+
+  .hours-block{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
+  .hours-badge{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--green);background:var(--lime-soft);border:1px solid #d9edb1;padding:6px 12px;border-radius:100px;margin-bottom:18px;}
+  .hours-badge__dot{width:8px;height:8px;background:var(--lime);animation:spin 8s linear infinite;}
+  .hours-block h3{font-size:21px;font-weight:700;color:var(--green-2);margin:0 0 12px;line-height:1.18;}
+  .hours-block__desc{font-size:14px;color:var(--ink-soft);}
+  .hours-chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;flex-wrap:wrap;}
+  .hours-chart-head > span{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-soft);}
+  .hours-toggle{display:flex;gap:4px;background:#f2f5ec;border:1px solid var(--line);border-radius:100px;padding:3px;}
+  .hours-toggle button{border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;padding:7px 14px;border-radius:100px;background:transparent;color:var(--ink-soft);transition:background .25s ease,color .25s ease;}
+  .hours-toggle button[data-on="true"]{background:var(--green);color:#fff;}
+  .hours-bar{display:flex;height:48px;border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  .hours-bar__seg{transition:width .6s cubic-bezier(.16,1,.3,1);}
+  .hours-legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;}
+  .hours-legend__item{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-soft);}
+  .hours-legend__swatch{width:10px;height:10px;border-radius:3px;}
+  .hours-legend__item strong{color:var(--green-2);}
+  .hours-note{font-size:11.5px;color:#9aa595;margin:14px 0 0;}
+
+  /* contexto */
+  .contexto-section{padding:0 0 90px;}
+  .context-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .context-col h3{font-size:16px;font-weight:700;color:var(--green-2);margin:0 0 18px;}
+  .context-col ul{display:flex;flex-direction:column;gap:12px;}
+  .context-col li{font-size:14px;color:var(--ink-soft);padding-left:22px;position:relative;}
+  .context-col li::before{content:"→";position:absolute;left:0;color:var(--green);font-weight:700;}
+
+  /* alcance */
+  .alcance-section{padding:0 0 90px;}
+  .alcance-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .alcance-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px;transition:border-color .3s ease,transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease;}
+  .alcance-card__num{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--lime);background:var(--green-2);width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+  .alcance-card h3{font-size:16px;font-weight:700;color:var(--green-2);margin:0 0 13px;}
+  .alcance-card ul{display:flex;flex-direction:column;gap:9px;}
+  .alcance-card li{font-size:13px;color:var(--ink-soft);padding-left:15px;position:relative;}
+  .alcance-card li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--green);}
+
+  /* lift hover (alcance cards + cap stats) */
+  .lift{transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s ease,border-color .3s ease;}
+  .lift:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(5,63,16,0.09);border-color:#c9dcae;}
+
+  /* capacidad */
+  .capacidad-section{padding:0 0 90px;}
+  .cap-banner{display:flex;align-items:center;justify-content:space-between;background:var(--lime-soft);border:1px solid #d9edb1;border-radius:18px;padding:26px 30px;margin-bottom:26px;flex-wrap:wrap;gap:14px;}
+  .cap-banner strong{font-family:'Space Grotesk',sans-serif;font-size:26px;color:var(--green-2);}
+  .cap-banner span{font-size:12.5px;color:var(--ink-soft);}
+  .cap-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:26px;}
+  .cap-stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;}
+  .cap-stat__num{font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;color:var(--green-2);}
+  .cap-stat__label{font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+  .cap-table{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .cap-table__row{display:grid;grid-template-columns:240px 1fr;padding:16px 24px;border-bottom:1px solid var(--line);}
+  .cap-table__row:last-child{border-bottom:none;}
+  .cap-table__key{color:var(--green-2);font-weight:600;font-size:13.5px;}
+  .cap-table__val{color:var(--ink-soft);font-size:13.5px;}
+
+  /* flujo */
+  .flujo-section{padding:0 0 90px;}
+  .flow{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .flow-step{border-bottom:1px solid var(--line);}
+  .flow-step:last-child{border-bottom:none;}
+  .flow-step__head{display:grid;grid-template-columns:44px 1fr 20px;gap:18px;align-items:center;padding:20px 24px;cursor:pointer;}
+  .flow-marker{width:38px;height:38px;border-radius:11px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;transition:background .25s ease,color .25s ease;}
+  .flow-step[data-open="true"] .flow-marker{background:var(--lime);color:var(--green-2);}
+  .flow-step__head h4{font-size:16px;font-weight:700;color:var(--green-2);}
+  .flow-chev{width:11px;height:11px;border-right:2px solid var(--ink-soft);border-bottom:2px solid var(--ink-soft);transform:rotate(45deg);transition:transform .3s ease;}
+  .flow-step[data-open="true"] .flow-chev{transform:rotate(-135deg);}
+  .flow-step__body{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0 24px 0 86px;}
+  .flow-step[data-open="true"] .flow-step__body{max-height:120px;padding-bottom:20px;}
+  .flow-step__body p{font-size:13.5px;color:var(--ink-soft);max-width:600px;}
+  .flow-note{margin-top:22px;padding:18px 22px;background:var(--bg);border:1px dashed #d3dcc9;border-radius:12px;font-size:12.5px;color:var(--ink-soft);}
+
+  /* fuera del plan */
+  .fuera-section{padding:0 0 90px;}
+  .fuera-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  .fuera-col h3{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.05em;margin:0 0 14px;}
+  .fuera-col ul{display:flex;flex-direction:column;gap:9px;}
+  .fuera-col li{font-size:13px;color:var(--ink-soft);padding-left:16px;position:relative;}
+  .fuera-col li::before{content:"—";position:absolute;left:0;color:#b7c0b2;}
+
+  /* condiciones */
+  .condiciones-section{padding:0 0 100px;}
+  .cond-table{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;}
+  .cond-row{display:grid;grid-template-columns:200px 1fr;padding:18px 26px;border-bottom:1px solid var(--line);transition:background .2s ease;}
+  .cond-row:last-child{border-bottom:none;}
+  .cond-row:hover{background:#f4f7ef;}
+  .cond-key{color:var(--green-2);font-weight:600;font-size:13.5px;}
+  .cond-val{color:var(--ink-soft);font-size:13.5px;}
+
+  /* footer */
+  .site-footer{position:relative;overflow:hidden;color:#fff;padding:120px 0 40px;}
+  .site-footer__bg{position:absolute;inset:-8%;background-image:url('assets/footer-campo.jpg');background-size:cover;background-position:center;will-change:transform;}
+  .site-footer__overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,100,20,0.92) 0%,rgba(5,63,16,0.80) 42%,rgba(5,63,16,0.42) 100%);}
+  .site-footer__inner{position:relative;z-index:1;}
+  .footer-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:28px;}
+  .footer-lead{max-width:520px;}
+  .footer-lead h2{color:#fff;font-weight:700;letter-spacing:-0.03em;font-size:clamp(32px,4vw,52px);line-height:1.02;}
+  .footer-lead p{color:rgba(255,255,255,0.82);font-size:15px;margin:18px 0 0;max-width:440px;}
+  .cta{margin-top:30px;display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--green-2);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:15px;padding:15px 26px;border-radius:100px;cursor:pointer;border:none;
+    transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .25s ease;box-shadow:0 8px 24px rgba(145,219,0,0.28);}
+  .cta__arrow{font-size:17px;transition:transform .25s ease;}
+  .footer-fine{font-size:12.5px;color:rgba(255,255,255,0.7);text-align:right;}
+  .footer-bar{display:flex;align-items:center;gap:8px;margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,0.2);font-size:12px;color:rgba(255,255,255,0.65);font-family:'IBM Plex Mono',monospace;}
+
+  @media (max-width:860px){
+    .wrap{padding:0 24px;}
+    .plans-grid,.context-grid,.alcance-grid,.fuera-grid,.cap-stats,.hours-block{grid-template-columns:1fr;}
+    .hero__stats{gap:20px 0;}
+    .stat{padding-right:24px;margin-right:24px;}
+    .footer-row{flex-direction:column;align-items:flex-start;}
+    .footer-fine{text-align:left;}
+    .calc-box{flex-direction:column;align-items:flex-start;}
+    .calc-note{text-align:left;}
+    .cap-table__row,.cond-row{grid-template-columns:1fr;gap:4px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap site-header__inner">
+      <div class="logo"><span>Rovensa</span><span class="logo__accent">Next</span><span class="logo__dot"></span></div>
+      <div class="header-meta">Propuesta comercial · <strong>Julio 2026</strong><br>Desarrollada por Patricio Palma · CAVA Estudio</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay-1"></div>
+    <div class="hero__overlay-2"></div>
+    <div class="hero__marks" id="heroMarks">
+      <div class="hero__mark hero__mark--1 mk"></div>
+      <div class="hero__mark hero__mark--2 mk"></div>
+      <div class="hero__mark hero__mark--3 mk"></div>
+    </div>
+    <div class="wrap hero__inner">
+      <div class="eyebrow"><span class="eyebrow__dot mk"></span>CAVA Estudio × Rovensa Next</div>
+      <h1 class="hero__title" id="heroTitle">Soporte continuo de comunicación visual y diseño.</h1>
+      <p class="hero__lead">Una base mensual de acompañamiento creativo para ordenar el flujo de piezas digitales, gráficas y —opcionalmente— audiovisuales, con <mark>la consistencia visual que la marca necesita mes a mes</mark>.</p>
+      <div class="hero__stats">
+        <div class="stat"><div class="stat__value"><span data-count="6">0</span></div><div class="stat__label">Meses de contrato</div></div>
+        <div class="stat"><div class="stat__value">Remota</div><div class="stat__label">Modalidad de trabajo</div></div>
+        <div class="stat"><div class="stat__value"><span data-count="20">0</span></div><div class="stat__label">Horas de bolsa al mes</div></div>
+        <div class="stat"><div class="stat__value"><span data-count="8">0</span></div><div class="stat__label">Piezas gráficas al mes</div></div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span class="scroll-cue__label">Scroll</span><span class="scroll-cue__line"></span></div>
+  </section>
+
+  <section class="planes-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">01 — Planes</div>
+        <h2>Elige el nivel de acompañamiento</h2>
+        <p>Ambos comparten la misma base de soporte gráfico y digital. Haz clic en una tarjeta para ver tu inversión mensual estimada.</p>
+      </div>
+
+      <div class="plans-grid">
+        <div class="plan-card reveal" data-plan-card="base" data-selected="true">
+          <div class="plan-card__radio"><span class="plan-card__radio-dot"></span></div>
+          <div class="plan-card__name">Plan Base</div>
+          <div class="plan-card__price">$800.000 <span>+ IVA / mes</span></div>
+          <p class="plan-card__desc">Diseño y comunicación visual recurrente para redes, material digital y piezas corporativas.</p>
+          <ul class="plan-card__list">
+            <li><span><mark>Hasta 20 horas</mark> mensuales de diseño y soporte</span></li>
+            <li><span>Piezas para redes sociales y adaptaciones por plataforma</span></li>
+            <li><span>Material digital: mailing, banners, invitaciones</span></li>
+            <li><span>Apoyo gráfico para campañas en Meta Ads</span></li>
+            <li><span>Diseño corporativo: folletos, POP, presentaciones</span></li>
+            <li><span>1 reunión mensual de planificación</span></li>
+          </ul>
+          <p class="plan-card__note">No incluye producción audiovisual.</p>
+        </div>
+
+        <div class="plan-card reveal" data-plan-card="recomendado" data-selected="false">
+          <span class="plan-card__badge">Recomendado</span>
+          <div class="plan-card__radio"><span class="plan-card__radio-dot"></span></div>
+          <div class="plan-card__name">Plan Recomendado</div>
+          <div class="plan-card__price">$1.250.000 <span>+ IVA / mes</span></div>
+          <p class="plan-card__desc">Todo lo del Plan Base, sumando <mark>dos piezas audiovisuales al mes</mark> para dar movimiento y alcance a la comunicación de marca.</p>
+          <ul class="plan-card__list">
+            <li><span>Todo el alcance del Plan Base</span></li>
+            <li><span>2 videos mensuales (hasta 1:30–2 min c/u)</span></li>
+            <li><span>Grabación, edición y postproducción incluidas</span></li>
+            <li><span>Piezas pensadas para redes y campañas</span></li>
+            <li><span>Prioridad en calendario de producción</span></li>
+          </ul>
+          <p class="plan-card__note">Los 2 videos se cubren con las horas del plan; si no se producen, esas horas se usan en otras piezas.</p>
+        </div>
+      </div>
+
+      <div class="calc-box reveal">
+        <div class="calc-box__mark mk"></div>
+        <div>
+          <div class="calc-label">Tu inversión mensual estimada</div>
+          <div class="calc-total"><span id="calcAmount">$800.000</span> <span>+ IVA</span></div>
+        </div>
+        <div class="calc-note" id="calcNote">Plan Base: soporte de diseño y comunicación visual, sin producción audiovisual.</div>
+      </div>
+
+      <div class="hours-block reveal">
+        <div>
+          <div class="hours-badge"><span class="hours-badge__dot mk"></span>Trabajamos por horas</div>
+          <h3>Lo que define el trabajo son las horas, no el formato</h3>
+          <p class="hours-block__desc">Nuestro soporte continuo funciona con una bolsa mensual de horas. Por eso los videos <mark>también pueden incluirse dentro del Plan Base</mark>: lo que determina cada pieza es cuántas horas requiere, no si es gráfica o audiovisual. Presentamos el Plan Recomendado con foco audiovisual porque es la forma más clara de proyectar y ordenar el mes.</p>
+        </div>
+        <div>
+          <div class="hours-chart-head">
+            <span>Reparto de la bolsa mensual</span>
+            <div class="hours-toggle">
+              <button type="button" data-alloc="diseno" data-on="true">Enfoque diseño</button>
+              <button type="button" data-alloc="video" data-on="false">Con audiovisual</button>
+            </div>
+          </div>
+          <div class="hours-bar">
+            <div class="hours-bar__seg" data-seg="diseno" style="width:55%;background:var(--green-2);"></div>
+            <div class="hours-bar__seg" data-seg="digital" style="width:45%;background:#4e9a2f;"></div>
+            <div class="hours-bar__seg" data-seg="video" style="width:0%;background:var(--lime);"></div>
+          </div>
+          <div class="hours-legend">
+            <span class="hours-legend__item"><span class="hours-legend__swatch" style="background:var(--green-2);"></span>Diseño y redes <strong data-legend="diseno">55%</strong></span>
+            <span class="hours-legend__item"><span class="hours-legend__swatch" style="background:#4e9a2f;"></span>Material digital <strong data-legend="digital">45%</strong></span>
+            <span class="hours-legend__item"><span class="hours-legend__swatch" style="background:var(--lime);"></span>Audiovisual <strong data-legend="video">0%</strong></span>
+          </div>
+          <p class="hours-note">La misma bolsa mensual se redistribuye según lo que priorices ese mes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contexto-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">02 — Contexto y enfoque</div>
+        <h2>De proyectos puntuales a una base de continuidad</h2>
+        <p>Hasta ahora el trabajo con Rovensa Next ha respondido a requerimientos por proyecto. Este plan ordena ese flujo en una modalidad mensual, con acompañamiento estable para las necesidades recurrentes de la marca.</p>
+      </div>
+      <div class="context-grid">
+        <div class="context-col reveal">
+          <h3>Objetivo del plan</h3>
+          <ul>
+            <li>Acompañamiento mensual en comunicación visual y diseño</li>
+            <li>Respuesta más ágil y ordenada para piezas recurrentes</li>
+            <li>Coherencia gráfica entre redes, mailing, presentaciones y piezas comerciales</li>
+            <li>Priorización mensual de requerimientos según urgencia e impacto</li>
+          </ul>
+        </div>
+        <div class="context-col reveal">
+          <h3>Criterio de alcance</h3>
+          <ul>
+            <li>Cubre soporte de diseño y piezas digitales/gráficas</li>
+            <li>Los proyectos de mayor escala se cotizan de forma independiente</li>
+            <li>La información técnica debe ser provista y validada por Rovensa Next</li>
+            <li>El plan funciona como <mark>extensión visual del equipo interno</mark></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alcance-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">03 — Alcance mensual</div>
+        <h2>Qué incluye la bolsa de diseño</h2>
+        <p>Los entregables se definen y priorizan mes a mes junto al equipo de Rovensa Next.</p>
+      </div>
+      <div class="alcance-grid">
+        <div class="alcance-card lift reveal">
+          <div class="alcance-card__num">01</div>
+          <h3>Redes sociales</h3>
+          <ul>
+            <li>Posts estáticos, stories y carruseles simples</li>
+            <li>Adaptación para Instagram, LinkedIn, Facebook y YouTube</li>
+            <li>Portadas o gráficas base para reels</li>
+            <li>Apoyo en planificación de parrilla mensual</li>
+          </ul>
+        </div>
+        <div class="alcance-card lift reveal">
+          <div class="alcance-card__num">02</div>
+          <h3>Material digital</h3>
+          <ul>
+            <li>Invitaciones en formato WhatsApp</li>
+            <li>Banners digitales</li>
+            <li>Piezas para mailing</li>
+            <li>Adaptaciones para email marketing</li>
+          </ul>
+        </div>
+        <div class="alcance-card lift reveal">
+          <div class="alcance-card__num">03</div>
+          <h3>Apoyo para Meta Ads</h3>
+          <ul>
+            <li>Adaptación de formatos gráficos para anuncios</li>
+            <li>Preparación de piezas según ubicaciones de pauta</li>
+            <li>Carga o programación básica de campañas</li>
+            <li>Monitoreo general y ajustes menores</li>
+          </ul>
+        </div>
+        <div class="alcance-card lift reveal">
+          <div class="alcance-card__num">04</div>
+          <h3>Diseño corporativo</h3>
+          <ul>
+            <li>Folletos, dípticos o trípticos simples</li>
+            <li>Pendones y material POP gráfico</li>
+            <li>Presentaciones corporativas en PowerPoint</li>
+            <li>Adaptación de contenidos comerciales o técnicos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="capacidad-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">04 — Capacidad mensual</div>
+        <h2>Cómo se distribuye la bolsa de horas</h2>
+      </div>
+      <div class="cap-banner reveal">
+        <div><strong>Hasta 20 horas</strong><br><span>de diseño + soporte visual al mes</span></div>
+        <span>No acumulables</span>
+      </div>
+      <div class="cap-stats">
+        <div class="cap-stat lift reveal"><div class="cap-stat__num"><span data-count="8">0</span></div><div class="cap-stat__label">Piezas para redes al mes</div></div>
+        <div class="cap-stat lift reveal"><div class="cap-stat__num"><span data-count="8">0</span></div><div class="cap-stat__label">Adaptaciones de formato</div></div>
+        <div class="cap-stat lift reveal"><div class="cap-stat__num"><span data-count="2">0</span></div><div class="cap-stat__label">Rondas de ajuste por pieza</div></div>
+      </div>
+      <div class="cap-table reveal">
+        <div class="cap-table__row"><div class="cap-table__key">Material digital</div><div class="cap-table__val">Hasta 2 piezas tipo mailing, banner o invitación</div></div>
+        <div class="cap-table__row"><div class="cap-table__key">Pieza corporativa simple</div><div class="cap-table__val">Hasta 1 presentación breve, folleto, pendón o POP menor</div></div>
+        <div class="cap-table__row"><div class="cap-table__key">Planificación</div><div class="cap-table__val">1 reunión mensual de revisión o coordinación</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flujo-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">05 — Flujo de trabajo</div>
+        <h2>Cómo se ordena el soporte cada mes</h2>
+        <p>Toca cada paso para ver el detalle.</p>
+      </div>
+      <div class="flow reveal">
+        <div class="flow-step" data-open="true">
+          <div class="flow-step__head"><div class="flow-marker">1</div><h4>Planificar</h4><div class="flow-chev"></div></div>
+          <div class="flow-step__body"><p>Revisión mensual de necesidades, hitos, campañas, eventos o contenidos prioritarios.</p></div>
+        </div>
+        <div class="flow-step" data-open="false">
+          <div class="flow-step__head"><div class="flow-marker">2</div><h4>Recibir insumos</h4><div class="flow-chev"></div></div>
+          <div class="flow-step__body"><p>Rovensa Next entrega textos base, información técnica, referencias y validaciones necesarias.</p></div>
+        </div>
+        <div class="flow-step" data-open="false">
+          <div class="flow-step__head"><div class="flow-marker">3</div><h4>Diseñar</h4><div class="flow-chev"></div></div>
+          <div class="flow-step__body"><p>CAVA desarrolla piezas gráficas, adaptaciones y materiales definidos dentro de la bolsa mensual.</p></div>
+        </div>
+        <div class="flow-step" data-open="false">
+          <div class="flow-step__head"><div class="flow-marker">4</div><h4>Ajustar</h4><div class="flow-chev"></div></div>
+          <div class="flow-step__body"><p>Se consideran ajustes razonables para alinear contenido, formato y aplicación de marca.</p></div>
+        </div>
+        <div class="flow-step" data-open="false">
+          <div class="flow-step__head"><div class="flow-marker">5</div><h4>Entregar</h4><div class="flow-chev"></div></div>
+          <div class="flow-step__body"><p>Entrega de archivos digitales finales para publicación, envío, presentación o producción externa.</p></div>
+        </div>
+      </div>
+      <div class="flow-note reveal">Por tratarse de una marca con alto componente técnico agrícola, <mark>Rovensa Next debe entregar o validar la información técnica</mark>, nombres de productos, claims, beneficios, usos y restricciones de cada pieza antes de su publicación o envío.</div>
+    </div>
+  </section>
+
+  <section class="fuera-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">06 — Fuera del plan</div>
+        <h2>Lo que se cotiza de forma independiente</h2>
+        <p>Para mantener el valor mensual y la capacidad del plan, estos servicios no forman parte del soporte continuo.</p>
+      </div>
+      <div class="fuera-grid">
+        <div class="fuera-col reveal">
+          <h3>Audiovisual avanzado</h3>
+          <ul>
+            <li>Reels editados fuera de la bolsa audiovisual mensual</li>
+            <li>Animaciones complejas o motion graphics avanzado</li>
+            <li>Subtitulado, musicalización o exportaciones especiales</li>
+          </ul>
+        </div>
+        <div class="fuera-col reveal">
+          <h3>Proyectos especiales</h3>
+          <ul>
+            <li>Catálogos extensos o documentos de alta complejidad</li>
+            <li>Diseño de stands en 3D o planos técnicos</li>
+            <li>Fotografía, impresión o producción física</li>
+            <li>Community management diario o respuestas a usuarios</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="condiciones-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-tag">07 — Condiciones comerciales</div>
+        <h2>Resumen del acuerdo</h2>
+      </div>
+      <div class="cond-table reveal">
+        <div class="cond-row"><div class="cond-key">Plan base</div><div class="cond-val">Soporte continuo de comunicación visual — $800.000 + IVA / mes</div></div>
+        <div class="cond-row"><div class="cond-key">Módulo audiovisual</div><div class="cond-val">2 videos mensuales — bolsa de 48 h ($25.000/h) — $1.200.000 + IVA. Sin viáticos; horas flexibles y no acumulables.</div></div>
+        <div class="cond-row"><div class="cond-key">Modalidad</div><div class="cond-val">Trabajo remoto, coordinación mensual y gestión por requerimientos priorizados</div></div>
+        <div class="cond-row"><div class="cond-key">Duración</div><div class="cond-val">Contrato de 6 meses</div></div>
+        <div class="cond-row"><div class="cond-key">Pago</div><div class="cond-val">Mensual contra factura. Condición final a definir entre las partes</div></div>
+        <div class="cond-row"><div class="cond-key">Inicio</div><div class="cond-val">Una vez aprobada la propuesta y recibidos los primeros insumos de trabajo</div></div>
+        <div class="cond-row"><div class="cond-key">Vigencia</div><div class="cond-val">Esta propuesta es válida por <mark>15 días</mark> desde su envío</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="site-footer__bg" id="footerBg"></div>
+    <div class="site-footer__overlay"></div>
+    <div class="wrap site-footer__inner">
+      <div class="footer-row">
+        <div class="footer-lead reveal">
+          <h2>¿Avanzamos?</h2>
+          <p>Esta propuesta busca dar continuidad y orden al trabajo visual junto a Rovensa Next, con una respuesta más rápida, consistente y profesional cada mes.</p>
+          <button type="button" class="cta" id="cta">Aprobar propuesta <span class="cta__arrow" id="ctaArrow">→</span></button>
+        </div>
+        <div class="footer-fine reveal">Propuesta válida por 15 días<br>desde su fecha de envío.</div>
+      </div>
+      <div class="footer-bar">CAVA ESTUDIO — Comunicación visual · Branding · Diseño · Soporte digital · Propuesta desarrollada por Patricio Palma</div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- hero title: animate letters in ----
+  var heroTitle = document.getElementById('heroTitle');
+  if(heroTitle){
+    var words = heroTitle.textContent.trim().split(' ');
+    heroTitle.innerHTML = '';
+    heroTitle.style.opacity = '1';
+    var idx = 0;
+    words.forEach(function(w, wi){
+      var word = document.createElement('span');
+      word.className = 'word';
+      for(var i = 0; i < w.length; i++){
+        var letter = document.createElement('span');
+        letter.className = 'letter';
+        letter.textContent = w[i];
+        if(!reduce){
+          letter.style.opacity = '0';
+          letter.style.transform = 'translateY(0.6em)';
+          letter.style.transition = 'opacity .5s ease, transform .65s cubic-bezier(.16,1,.3,1)';
+          letter.style.transitionDelay = (idx * 0.028) + 's';
+        }
+        word.appendChild(letter);
+        idx++;
+      }
+      heroTitle.appendChild(word);
+      if(wi < words.length - 1) heroTitle.appendChild(document.createTextNode(' '));
+    });
+    if(!reduce){
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          heroTitle.querySelectorAll('.letter').forEach(function(l){ l.style.opacity = '1'; l.style.transform = 'translateY(0)'; });
+        });
+      });
+    }
+  }
+
+  // ---- scroll progress + header state + parallax ----
+  var fill = document.getElementById('progressFill');
+  var header = document.getElementById('siteHeader');
+  var heroBg = document.querySelector('.hero__bg');
+  var footer = document.querySelector('.site-footer');
+  var footerBg = document.getElementById('footerBg');
+
+  var ticking = false;
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      var doc = document.documentElement;
+      var sc = doc.scrollTop || document.body.scrollTop;
+      var max = doc.scrollHeight - doc.clientHeight;
+      if(fill) fill.style.width = (max > 0 ? (sc / max) * 100 : 0) + '%';
+
+      if(header) header.classList.toggle('is-scrolled', sc > 60);
+
+      if(!reduce){
+        if(heroBg) heroBg.style.transform = 'translate3d(0,' + (sc * 0.28) + 'px,0)';
+        if(footer && footerBg){
+          var rect = footer.getBoundingClientRect();
+          var prog = (window.innerHeight - rect.top) * 0.14;
+          footerBg.style.transform = 'translate3d(0,' + (-prog) + 'px,0)';
+        }
+      }
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  // ---- reveal on scroll + count-up ----
+  var reveals = document.querySelectorAll('.reveal');
+  var counts = document.querySelectorAll('[data-count]');
+
+  function runCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+    if(reduce){ el.textContent = target; return; }
+    var dur = 1100, start = performance.now();
+    function tick(now){
+      var p = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * target);
+      if(p < 1) requestAnimationFrame(tick); else el.textContent = target;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  if(reduce || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('is-visible'); });
+    counts.forEach(function(el){ el.textContent = el.getAttribute('data-count'); });
+  } else {
+    var revealIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          revealIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(function(el){ revealIo.observe(el); });
+
+    var countIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          runCount(entry.target);
+          countIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    counts.forEach(function(el){ countIo.observe(el); });
+  }
+
+  // ---- plan selector + calculator ----
+  var cards = document.querySelectorAll('[data-plan-card]');
+  var amountEl = document.getElementById('calcAmount');
+  var noteEl = document.getElementById('calcNote');
+  var prices = { base: 800000, recomendado: 1250000 };
+  var notes = {
+    base: 'Plan Base: soporte de diseño y comunicación visual, sin producción audiovisual.',
+    recomendado: 'Plan Recomendado: incluye soporte de diseño y 2 videos mensuales (hasta 1:30–2 min c/u).'
+  };
+  function fmt(n){ return '$' + n.toLocaleString('es-CL'); }
+  var currentVal = 800000;
+  function animCalc(to){
+    if(reduce || !amountEl){ if(amountEl) amountEl.textContent = fmt(to); currentVal = to; return; }
+    var from = currentVal, dur = 550, start = performance.now();
+    function tick(now){
+      var p = Math.min((now - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      amountEl.textContent = fmt(Math.round(from + (to - from) * eased));
+      if(p < 1) requestAnimationFrame(tick); else amountEl.textContent = fmt(to);
+    }
+    requestAnimationFrame(tick);
+    currentVal = to;
+  }
+  function selectPlan(plan){
+    cards.forEach(function(card){
+      var isSel = card.getAttribute('data-plan-card') === plan;
+      card.setAttribute('data-selected', isSel ? 'true' : 'false');
+    });
+    animCalc(prices[plan]);
+    if(noteEl) noteEl.textContent = notes[plan];
+  }
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){ selectPlan(card.getAttribute('data-plan-card')); });
+  });
+
+  // ---- hours allocation toggle ----
+  var allocBtns = document.querySelectorAll('[data-alloc]');
+  var segs = {
+    diseno: document.querySelector('[data-seg="diseno"]'),
+    digital: document.querySelector('[data-seg="digital"]'),
+    video: document.querySelector('[data-seg="video"]')
+  };
+  var legends = {
+    diseno: document.querySelector('[data-legend="diseno"]'),
+    digital: document.querySelector('[data-legend="digital"]'),
+    video: document.querySelector('[data-legend="video"]')
+  };
+  var allocs = {
+    diseno: { diseno: 55, digital: 45, video: 0 },
+    video:  { diseno: 40, digital: 25, video: 35 }
+  };
+  function setAlloc(mode){
+    var a = allocs[mode];
+    Object.keys(a).forEach(function(k){
+      if(segs[k]) segs[k].style.width = a[k] + '%';
+      if(legends[k]) legends[k].textContent = a[k] + '%';
+    });
+    allocBtns.forEach(function(b){
+      b.setAttribute('data-on', b.getAttribute('data-alloc') === mode ? 'true' : 'false');
+    });
+  }
+  allocBtns.forEach(function(b){
+    b.addEventListener('click', function(){ setAlloc(b.getAttribute('data-alloc')); });
+  });
+
+  // ---- flow accordion ----
+  document.querySelectorAll('.flow-step').forEach(function(step){
+    var head = step.querySelector('.flow-step__head');
+    head.addEventListener('click', function(){
+      var open = step.getAttribute('data-open') === 'true';
+      step.setAttribute('data-open', open ? 'false' : 'true');
+    });
+  });
+
+  // ---- magnetic CTA ----
+  if(!reduce){
+    var cta = document.getElementById('cta');
+    var ctaArrow = document.getElementById('ctaArrow');
+    if(cta){
+      cta.addEventListener('mousemove', function(e){
+        var r = cta.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width / 2;
+        var y = e.clientY - r.top - r.height / 2;
+        cta.style.transform = 'translate(' + (x * 0.22) + 'px,' + (y * 0.34) + 'px)';
+        if(ctaArrow) ctaArrow.style.transform = 'translateX(4px)';
+      });
+      cta.addEventListener('mouseleave', function(){
+        cta.style.transform = 'translate(0,0)';
+        if(ctaArrow) ctaArrow.style.transform = 'translateX(0)';
+      });
+    }
+  }
+
+  // ---- hero pointer parallax on marks ----
+  if(!reduce){
+    var heroSection = document.querySelector('.hero');
+    var marks = document.getElementById('heroMarks');
+    if(heroSection && marks){
+      heroSection.addEventListener('mousemove', function(e){
+        var r = heroSection.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        marks.style.transform = 'translate(' + (x * 22) + 'px,' + (y * 22) + 'px)';
+      });
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
